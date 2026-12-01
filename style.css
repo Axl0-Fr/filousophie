@@ -128,7 +128,13 @@ th {
   background: var(--bg1);
   border: 1px solid var(--bg2);
   padding: 0.875rem;
-  width: 50%;
+  /* Side margin grows linearly with the screen width: 0.75rem at 360px
+     (~3% of the screen) up to 25vw at 1920px (the original 50% wide card).
+     slope = (25vw at 1920px - 0.75rem) / (1920px - 360px) = 0.3,
+     so margin = 0.3 * 100vw - 6rem. Phones get nearly full-width cards,
+     big screens keep the roomy margins. */
+  --card-margin: clamp(0.75rem, 30vw - 6rem, 25vw);
+  width: calc(100% - 2 * var(--card-margin));
   max-width: 60rem; /* stops cards stretching on very wide screens */
   margin: 0 auto 0.875rem; /* auto left/right centers the card */
 }
