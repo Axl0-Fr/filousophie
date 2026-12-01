@@ -1,0 +1,193 @@
+/* ==========================================================================
+   Gruvbox palette
+   Every color of the scheme, available anywhere via var(--name).
+   Each variable is light-dark(light value, dark value): the browser picks
+   one from the device theme (color-scheme below).
+   Accents: the base name is the "faded" tone in light and the "bright" tone
+   in dark, whichever reads best on that background; "-neutral" is the same
+   in both themes.
+   ========================================================================== */
+:root {
+  color-scheme: light dark; /* follow the device theme; also themes scrollbars etc. */
+
+  /* Backgrounds: light mode lightest to darkest, dark mode darkest to lightest */
+  --bg0-hard: light-dark(#f9f5d7, #1d2021);
+  --bg0: light-dark(#fbf1c7, #282828);
+  --bg0-soft: light-dark(#f2e5bc, #32302f);
+  --bg1: light-dark(#ebdbb2, #3c3836);
+  --bg2: light-dark(#d5c4a1, #504945);
+  --bg3: light-dark(#bdae93, #665c54);
+  --bg4: light-dark(#a89984, #7c6f64);
+
+  /* Foregrounds: strongest contrast to weakest */
+  --fg0: light-dark(#282828, #fbf1c7);
+  --fg1: light-dark(#3c3836, #ebdbb2);
+  --fg2: light-dark(#504945, #d5c4a1);
+  --fg3: light-dark(#665c54, #bdae93);
+  --fg4: light-dark(#7c6f64, #a89984);
+
+  --gray: #928374;
+
+  /* Accents */
+  --red: light-dark(#9d0006, #fb4934);
+  --red-neutral: #cc241d;
+  --green: light-dark(#79740e, #b8bb26);
+  --green-neutral: #98971a;
+  --yellow: light-dark(#b57614, #fabd2f);
+  --yellow-neutral: #d79921;
+  --blue: light-dark(#076678, #83a598);
+  --blue-neutral: #458588;
+  --purple: light-dark(#8f3f71, #d3869b);
+  --purple-neutral: #b16286;
+  --aqua: light-dark(#427b58, #8ec07c);
+  --aqua-neutral: #689d6a;
+  --orange: light-dark(#af3a03, #fe8019);
+  --orange-neutral: #d65d0e;
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+body {
+  /* Vignette: light hard tone in the center, darker soft tone at the edges */
+  background: radial-gradient(
+    ellipse at center,
+    var(--bg0-hard),
+    var(--bg0),
+    var(--bg0-soft)
+  );
+  background-attachment: fixed; /* vignette stays put while the cards scroll */
+  min-height: 100vh;
+  /* Text grows gently with the window: ~17px on 1080p, ~18px on 4K */
+  font-size: clamp(0.9375rem, 0.95rem + 0.08vw, 1.1875rem);
+  font-family: "Fraunces", Georgia, serif;
+  --wght: 400; /* regular text weight; see "Font weight" below */
+  color: var(--fg1);
+  text-align: center;
+  margin-top: 0; /* let the header touch the top of the page */
+}
+
+/* ==========================================================================
+   Font weight and softness
+   Set weight with --wght, not font-weight: softness (Fraunces' SOFT axis,
+   0-100) is proportional to it, SOFT = wght / 9, so 900 -> 100, 400 -> ~44.
+   Applied on every element because CSS can't read font-weight back, and an
+   inherited font-variation-settings wouldn't follow a child's own weight.
+   ========================================================================== */
+* {
+  font-weight: var(--wght);
+  font-variation-settings:
+    "WONK" 1,
+    "SOFT" calc(var(--wght) / 9); /* WONK forces the wonky letterforms */
+}
+
+/* Elements browsers make bold by default */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+b,
+strong,
+th {
+  --wght: 700;
+}
+
+/* ==========================================================================
+   Header: page title area
+   ========================================================================== */
+.header {
+  /* sticky keeps the header in the page flow, so the cards start below it
+     instead of hiding underneath, but it stays pinned to the top on scroll */
+  position: sticky;
+  top: 0;
+  z-index: 1; /* stay above the cards as they scroll past */
+  width: fit-content; /* shrink the box to the title */
+  margin: 0 auto 0.875rem; /* centered, same gap as between cards */
+  padding: 0.4375rem 0.875rem;
+  background: var(--bg1);
+  border: 1px solid var(--bg2);
+  border-top: none; /* open at the top so it hangs from the page edge */
+}
+
+.header__title {
+  margin: 0; /* the header padding sets the spacing */
+}
+
+/* ==========================================================================
+   Main: wraps the list of cards
+   ========================================================================== */
+.main {
+}
+
+/* ==========================================================================
+   Card: a centered content box with a title, text and actions
+   ========================================================================== */
+.card {
+  background: var(--bg1);
+  border: 1px solid var(--bg2);
+  padding: 0.875rem;
+  width: 50%;
+  max-width: 60rem; /* stops cards stretching on very wide screens */
+  margin: 0 auto 0.875rem; /* auto left/right centers the card */
+}
+
+.card__title {
+  --wght: 600; /* lighter than the page title (700) */
+  margin-top: 0; /* let the card padding set the top spacing */
+}
+
+.card__text {
+}
+
+/* ==========================================================================
+   Buttons: a box that groups a row of buttons
+   ========================================================================== */
+.buttons {
+  /* inline-flex shrinks to fit the buttons and drops the stray whitespace
+     gaps between them; gap matches padding so all spacing is equal */
+  display: inline-flex;
+  gap: 0.4375rem;
+  background: var(--bg2);
+  border: 1px solid var(--bg3);
+  border-radius: 0;
+  padding: 0.4375rem;
+}
+
+/* ==========================================================================
+   Button
+   Each modifier only sets --btn; fill, border and hover all follow from it.
+   ========================================================================== */
+.button {
+  --btn: var(--fg1);
+  --wght: 300; /* lighter than the card text (400) */
+  background: var(--btn);
+  color: var(--bg0);
+  border: 1px solid var(--btn);
+  border-radius: 0;
+  padding: 0.4375em 0.9375em; /* em: padding follows the button's own text size */
+  font: inherit; /* buttons don't inherit font size by default */
+  /* re-apply after the shorthand, which resets these */
+  font-weight: var(--wght);
+  font-variation-settings:
+    "WONK" 1,
+    "SOFT" calc(var(--wght) / 9);
+  cursor: pointer;
+}
+
+/* Hover inverts: transparent fill, text in the button color */
+.button:hover {
+  background: transparent;
+  color: var(--btn);
+}
+
+.button--primary {
+  --btn: var(--red-neutral);
+}
+.button--secondary {
+  --btn: var(--green-neutral);
+}
+.button--tertiary {
+  --btn: var(--blue-neutral);
+}
