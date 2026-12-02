@@ -11,7 +11,16 @@
 </head>
 <body>
     <header class="header">
-        <h1 class="header__title">Filousophie</h1>
+        <h1 class="header__title">
+            <svg class="header__curve" viewBox="0 0 601 136" aria-label="Filousophie" role="img">
+                <!-- Arc along the middle of the banner's face, lowered so the
+                     letters (not their baseline) are centered on it -->
+                <path id="header-arc" d="M 80,83 A 812,812 0 0 1 520,83" fill="none"/>
+                <text class="header__curve-text" text-anchor="middle">
+                    <textPath href="#header-arc" startOffset="50%">Filousophie</textPath>
+                </text>
+            </svg>
+        </h1>
     </header>
 
     <main class="main">

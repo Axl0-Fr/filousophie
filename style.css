@@ -64,6 +64,14 @@ body {
   --wght: 400; /* regular text weight; see "Font weight" below */
   color: var(--fg1);
   text-align: center;
+  /* Header sizes, shared by .header and .main (which reserves its height).
+     Title: the usual h1 size (2em), shrunk on phones so the banner fits the
+     screen. The banner is 14.4 titles wide, which puts the title on its face,
+     clear of the hatching at both ends, and keeps its 601:136 shape. */
+  --title-size: min(2em, 6.5vw);
+  --header-top: 0.4375rem; /* gap between the window top and the banner */
+  --header-w: calc(var(--title-size) * 14.4);
+  --header-h: calc(var(--header-w) * 136 / 601);
 }
 
 /* ==========================================================================
@@ -100,21 +108,33 @@ th {
   /* Fixed outside the scrolling .main, so the browser's overscroll bounce
      moves the cards but not the header. .main reserves its height on top. */
   position: fixed;
-  top: 0;
+  top: var(--header-top);
   left: 50%;
   transform: translateX(-50%); /* centered */
   z-index: 1; /* stay above the cards as they scroll past */
-  width: fit-content; /* shrink the box to the title */
+  width: var(--header-w);
+  height: var(--header-h);
   margin: 0;
-  padding: 0.4375rem 0.875rem;
-  background: var(--bg1);
-  border: 1px solid var(--bg2);
-  border-top: none; /* open at the top so it hangs from the page edge */
+  background: url("assets/banners/double_banner_full_curved.svg") center / 100% 100%
+    no-repeat;
 }
 
 .header__title {
-  margin: 0; /* the header padding sets the spacing */
-  line-height: 1.2; /* fixed so .main can compute the header height */
+  margin: 0;
+}
+
+/* The title drawn as SVG text along the banner's curve. Its viewBox is the
+   banner's own (601 x 136), so the arc lines up with the banner's face. */
+.header__curve {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.header__curve-text {
+  fill: currentColor;
+  font-size: 41.7px; /* one title size in banner units: 601 / 14.4 */
 }
 
 /* ==========================================================================
@@ -128,11 +148,9 @@ th {
   overflow-y: auto;
   overscroll-behavior-y: contain; /* bounce here, never on the page behind */
   scrollbar-gutter: stable both-edges; /* keep cards centered under the header */
-  /* Header height: title (2em x 1.2 line-height) + padding + bottom border */
-  --header-h: calc(2em * 1.2 + 2 * 0.4375rem + 1px);
-  /* top: room for the header + the gap between cards; sides/bottom: the old
-     default body margin */
-  padding: calc(var(--header-h) + 0.875rem) 0.5rem 0.5rem;
+  /* top: room for the header (gap above + banner) + the gap between cards;
+     sides/bottom: the old default body margin */
+  padding: calc(var(--header-top) + var(--header-h) + 0.875rem) 0.5rem 0.5rem;
 }
 
 /* ==========================================================================
