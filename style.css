@@ -180,6 +180,59 @@ th {
 }
 
 /* ==========================================================================
+   Footer: three lines of credits, one on each face of a stretched ribbon
+   The ribbon (assets/banners/ribbon_back_stretched.svg) is 446 x 288 units.
+   The footer keeps that shape, and each line is placed on the middle of its
+   face as a percentage of it, so everything scales together like the header.
+   ========================================================================== */
+.footer {
+  position: relative;
+  container-type: inline-size; /* lets the text size follow the footer width (cqw) */
+  width: min(100%, 28rem);
+  aspect-ratio: 446 / 288;
+  margin: 1.75rem auto 0.875rem;
+  background: url("assets/banners/ribbon_back_stretched.svg") center / 100% 100%
+    no-repeat;
+}
+
+.footer__line {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  transform: translate(-50%, -50%); /* center the line on (x, y) */
+  margin: 0;
+  white-space: nowrap; /* one line per face, never wrapped */
+  /* ~40% of a face's height (47 units), so the text sits inside its outline.
+     Set here, not on .footer: cqw on the container itself would read the
+     viewport, not the footer. */
+  font-size: 4.2cqw;
+  line-height: 1;
+}
+
+/* Face centers, in % of the ribbon: x = (cx - 780) / 446, y = (cy - 324) / 288 */
+.footer__line--top {
+  --x: 48.9%;
+  --y: 27.6%;
+}
+.footer__line--middle {
+  --x: 49.9%;
+  --y: 49.1%;
+}
+.footer__line--bottom {
+  --x: 48.4%;
+  --y: 72.4%;
+}
+
+.footer__link {
+  color: var(--purple);
+  text-decoration: none;
+}
+
+.footer__link:hover {
+  color: var(--blue);
+}
+
+/* ==========================================================================
    Banners: a box showing every banner SVG, to try them out
    ========================================================================== */
 .banners {
