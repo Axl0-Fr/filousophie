@@ -162,6 +162,26 @@ th {
 }
 
 /* ==========================================================================
+   Banners: a box showing every banner SVG, to try them out
+   ========================================================================== */
+.banners {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.875rem;
+  /* bg0, not the card's bg1, so the banner faces (bg1) stand out */
+  background: var(--bg0);
+  border: 1px solid var(--bg2);
+  padding: 0.875rem;
+}
+
+.banners__item {
+  max-width: 100%; /* shrink the wide ribbons on narrow screens */
+  height: auto;
+}
+
+/* ==========================================================================
    Buttons: a box that groups a row of buttons
    ========================================================================== */
 .buttons {
