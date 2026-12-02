@@ -56,15 +56,22 @@ body {
     var(--bg0),
     var(--bg0-soft)
   );
-  background-attachment: fixed; /* vignette stays put while the cards scroll */
   min-height: 100vh;
+  margin: 0; /* .main fills the window itself, with its own padding */
   /* Text grows gently with the window: ~17px on 1080p, ~18px on 4K */
   font-size: clamp(0.9375rem, 0.95rem + 0.08vw, 1.1875rem);
   font-family: "Fraunces", Georgia, serif;
   --wght: 400; /* regular text weight; see "Font weight" below */
   color: var(--fg1);
   text-align: center;
-  margin-top: 0; /* let the header touch the top of the page */
+  /* Header sizes, shared by .header and .main (which reserves its height).
+     Title: the usual h1 size (2em), shrunk on phones so the banner fits the
+     screen. The banner is 14.4 titles wide, which puts the title on its face,
+     clear of the hatching at both ends, and keeps its 601:136 shape. */
+  --title-size: min(2em, 6.5vw);
+  --header-top: 0.4375rem; /* gap between the window top and the banner */
+  --header-w: calc(var(--title-size) * 14.4);
+  --header-h: calc(var(--header-w) * 136 / 601);
 }
 
 /* ==========================================================================
@@ -98,27 +105,52 @@ th {
    Header: page title area
    ========================================================================== */
 .header {
-  /* sticky keeps the header in the page flow, so the cards start below it
-     instead of hiding underneath, but it stays pinned to the top on scroll */
-  position: sticky;
-  top: 0;
+  /* Fixed outside the scrolling .main, so the browser's overscroll bounce
+     moves the cards but not the header. .main reserves its height on top. */
+  position: fixed;
+  top: var(--header-top);
+  left: 50%;
+  transform: translateX(-50%); /* centered */
   z-index: 1; /* stay above the cards as they scroll past */
-  width: fit-content; /* shrink the box to the title */
-  margin: 0 auto 0.875rem; /* centered, same gap as between cards */
-  padding: 0.4375rem 0.875rem;
-  background: var(--bg1);
-  border: 1px solid var(--bg2);
-  border-top: none; /* open at the top so it hangs from the page edge */
+  width: var(--header-w);
+  height: var(--header-h);
+  margin: 0;
+  background: url("assets/banners/double_banner_full_curved.svg") center / 100% 100%
+    no-repeat;
 }
 
 .header__title {
-  margin: 0; /* the header padding sets the spacing */
+  margin: 0;
+}
+
+/* The title drawn as SVG text along the banner's curve. Its viewBox is the
+   banner's own (601 x 136), so the arc lines up with the banner's face. */
+.header__curve {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.header__curve-text {
+  fill: currentColor;
+  font-size: 41.7px; /* one title size in banner units: 601 / 14.4 */
 }
 
 /* ==========================================================================
    Main: wraps the list of cards
    ========================================================================== */
 .main {
+  /* The page's scroller: it fills the window and scrolls on its own, so the
+     overscroll bounce happens here and leaves the fixed header in place. */
+  position: fixed;
+  inset: 0;
+  overflow-y: auto;
+  overscroll-behavior-y: contain; /* bounce here, never on the page behind */
+  scrollbar-gutter: stable both-edges; /* keep cards centered under the header */
+  /* top: room for the header (gap above + banner) + the gap between cards;
+     sides/bottom: the old default body margin */
+  padding: calc(var(--header-top) + var(--header-h) + 0.875rem) 0.5rem 0.5rem;
 }
 
 /* ==========================================================================
@@ -128,7 +160,13 @@ th {
   background: var(--bg1);
   border: 1px solid var(--bg2);
   padding: 0.875rem;
-  width: 50%;
+  /* Side margin grows linearly with the screen width: 0.75rem at 360px
+     (~3% of the screen) up to 25vw at 1920px (the original 50% wide card).
+     slope = (25vw at 1920px - 0.75rem) / (1920px - 360px) = 0.3,
+     so margin = 0.3 * 100vw - 6rem. Phones get nearly full-width cards,
+     big screens keep the roomy margins. */
+  --card-margin: clamp(0.75rem, 30vw - 6rem, 25vw);
+  width: calc(100% - 2 * var(--card-margin));
   max-width: 60rem; /* stops cards stretching on very wide screens */
   margin: 0 auto 0.875rem; /* auto left/right centers the card */
 }
@@ -139,6 +177,26 @@ th {
 }
 
 .card__text {
+}
+
+/* ==========================================================================
+   Banners: a box showing every banner SVG, to try them out
+   ========================================================================== */
+.banners {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.875rem;
+  /* bg0, not the card's bg1, so the banner faces (bg1) stand out */
+  background: var(--bg0);
+  border: 1px solid var(--bg2);
+  padding: 0.875rem;
+}
+
+.banners__item {
+  max-width: 100%; /* shrink the wide ribbons on narrow screens */
+  height: auto;
 }
 
 /* ==========================================================================

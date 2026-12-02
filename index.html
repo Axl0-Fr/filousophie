@@ -11,10 +11,38 @@
 </head>
 <body>
     <header class="header">
-        <h1 class="header__title">Filousophie</h1>
+        <h1 class="header__title">
+            <svg class="header__curve" viewBox="0 0 601 136" aria-label="Filousophie" role="img">
+                <!-- Arc along the middle of the banner's face, lowered so the
+                     letters (not their baseline) are centered on it -->
+                <path id="header-arc" d="M 80,83 A 812,812 0 0 1 520,83" fill="none"/>
+                <text class="header__curve-text" text-anchor="middle">
+                    <textPath href="#header-arc" startOffset="50%">Filousophie</textPath>
+                </text>
+            </svg>
+        </h1>
     </header>
 
     <main class="main">
+        <div class="card">
+            <h2 class="card__title">Banners</h2>
+            <div class="banners">
+                <img class="banners__item" src="assets/banners/baner_partial_straight.svg" alt="baner_partial_straight" title="baner_partial_straight">
+                <img class="banners__item" src="assets/banners/banner_full_curved.svg" alt="banner_full_curved" title="banner_full_curved">
+                <img class="banners__item" src="assets/banners/banner_full_straight.svg" alt="banner_full_straight" title="banner_full_straight">
+                <img class="banners__item" src="assets/banners/banner_partial_curved.svg" alt="banner_partial_curved" title="banner_partial_curved">
+                <img class="banners__item" src="assets/banners/double_banner_full_curved.svg" alt="double_banner_full_curved" title="double_banner_full_curved">
+                <img class="banners__item" src="assets/banners/double_banner_full_straight.svg" alt="double_banner_full_straight" title="double_banner_full_straight">
+                <img class="banners__item" src="assets/banners/double_banner_partial_curved.svg" alt="double_banner_partial_curved" title="double_banner_partial_curved">
+                <img class="banners__item" src="assets/banners/flag_curve.svg" alt="flag_curve" title="flag_curve">
+                <img class="banners__item" src="assets/banners/flag_indent.svg" alt="flag_indent" title="flag_indent">
+                <img class="banners__item" src="assets/banners/flag_point.svg" alt="flag_point" title="flag_point">
+                <img class="banners__item" src="assets/banners/flag_wave.svg" alt="flag_wave" title="flag_wave">
+                <img class="banners__item" src="assets/banners/ribbon_back.svg" alt="ribbon_back" title="ribbon_back">
+                <img class="banners__item" src="assets/banners/ribbon_big.svg" alt="ribbon_big" title="ribbon_big">
+                <img class="banners__item" src="assets/banners/ribbon_small.svg" alt="ribbon_small" title="ribbon_small">
+            </div>
+        </div>
         <div class="card">
             <h2 class="card__title">Lorem ipsum dolor sit amet, consectetur adipiscing elit</h2>
             <p class="card__text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras ac ipsum lacus. Fusce sed lobortis magna. Maecenas eleifend faucibus velit. In ac vulputate est. In rhoncus fringilla leo vitae euismod. Sed sagittis, ipsum a dapibus elementum, turpis mauris dignissim magna, sed tincidunt enim risus eu nibh. Nullam vel tortor convallis, cursus felis in, lacinia sem. Nam id leo egestas, gravida nunc in, posuere tellus. Maecenas id consectetur tortor.</p>
