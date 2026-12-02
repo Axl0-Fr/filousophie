@@ -56,15 +56,14 @@ body {
     var(--bg0),
     var(--bg0-soft)
   );
-  background-attachment: fixed; /* vignette stays put while the cards scroll */
   min-height: 100vh;
+  margin: 0; /* .main fills the window itself, with its own padding */
   /* Text grows gently with the window: ~17px on 1080p, ~18px on 4K */
   font-size: clamp(0.9375rem, 0.95rem + 0.08vw, 1.1875rem);
   font-family: "Fraunces", Georgia, serif;
   --wght: 400; /* regular text weight; see "Font weight" below */
   color: var(--fg1);
   text-align: center;
-  margin-top: 0; /* let the header touch the top of the page */
 }
 
 /* ==========================================================================
@@ -98,13 +97,15 @@ th {
    Header: page title area
    ========================================================================== */
 .header {
-  /* sticky keeps the header in the page flow, so the cards start below it
-     instead of hiding underneath, but it stays pinned to the top on scroll */
-  position: sticky;
+  /* Fixed outside the scrolling .main, so the browser's overscroll bounce
+     moves the cards but not the header. .main reserves its height on top. */
+  position: fixed;
   top: 0;
+  left: 50%;
+  transform: translateX(-50%); /* centered */
   z-index: 1; /* stay above the cards as they scroll past */
   width: fit-content; /* shrink the box to the title */
-  margin: 0 auto 0.875rem; /* centered, same gap as between cards */
+  margin: 0;
   padding: 0.4375rem 0.875rem;
   background: var(--bg1);
   border: 1px solid var(--bg2);
@@ -113,12 +114,25 @@ th {
 
 .header__title {
   margin: 0; /* the header padding sets the spacing */
+  line-height: 1.2; /* fixed so .main can compute the header height */
 }
 
 /* ==========================================================================
    Main: wraps the list of cards
    ========================================================================== */
 .main {
+  /* The page's scroller: it fills the window and scrolls on its own, so the
+     overscroll bounce happens here and leaves the fixed header in place. */
+  position: fixed;
+  inset: 0;
+  overflow-y: auto;
+  overscroll-behavior-y: contain; /* bounce here, never on the page behind */
+  scrollbar-gutter: stable both-edges; /* keep cards centered under the header */
+  /* Header height: title (2em x 1.2 line-height) + padding + bottom border */
+  --header-h: calc(2em * 1.2 + 2 * 0.4375rem + 1px);
+  /* top: room for the header + the gap between cards; sides/bottom: the old
+     default body margin */
+  padding: calc(var(--header-h) + 0.875rem) 0.5rem 0.5rem;
 }
 
 /* ==========================================================================
